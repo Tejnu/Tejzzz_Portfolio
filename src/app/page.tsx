@@ -1,5 +1,4 @@
 import { FilmPoster } from "@/components/film/FilmPoster";
-import { PlayFilm } from "@/components/film/PlayFilm";
 import { Picture } from "@/components/media/Picture";
 import { MarqueeTitle } from "@/components/motion/Marquee";
 import { Parallax } from "@/components/motion/Parallax";
@@ -8,13 +7,13 @@ import { HeroTilt } from "@/components/motion/Tilt";
 import { ContactCta } from "@/components/sections/ContactCta";
 import { Experience } from "@/components/sections/Experience";
 import { Helix } from "@/components/sections/Helix";
-import { HeroVideo } from "@/components/sections/HeroVideo";
+import { HeroReel, ReelBackground, ReelButton } from "@/components/sections/HeroReel";
 import { Profile } from "@/components/sections/Profile";
 import { ProjectCard } from "@/components/sections/ProjectCard";
 import { Services } from "@/components/sections/Services";
-import { pillClass, PillLink, Roll, SectionLabel, Ticker } from "@/components/ui";
+import { PillLink, SectionLabel, Ticker } from "@/components/ui";
 import { home, site } from "@/content/site";
-import type { Photo } from "@/content/types";
+import type { Project } from "@/content/types";
 import { resolvePhoto, resolvePhotos } from "@/lib/media";
 import { getGallery, getProjects } from "@/lib/projects";
 import { tileSpans } from "@/lib/tiles";
@@ -28,12 +27,7 @@ const tileWidth: Record<number, string> = {
 };
 
 export default async function Home() {
-  const [projects, gallery, hero, intro] = await Promise.all([
-    getProjects(),
-    getGallery(),
-    resolvePhoto(home.heroFilm.poster),
-    resolvePhotos(home.introPhotos),
-  ]);
+  const [projects, gallery, intro] = await Promise.all([getProjects(), getGallery(), resolvePhotos(home.introPhotos)]);
   const works = projects.filter((p) => p.featured && p.type === "photo");
   const spans = tileSpans(works.length);
   const films = projects.filter((p) => p.featured && p.type === "film" && p.video);
@@ -41,7 +35,7 @@ export default async function Home() {
 
   return (
     <>
-      <Hero poster={hero} />
+      <Hero reel={projects.filter((p) => p.video && p.background)} />
 
       <section className="pt-10 md:pt-0">
         <div className="mt-14 md:mt-24">
@@ -143,51 +137,58 @@ export default async function Home() {
   );
 }
 
-function Hero({ poster }: { poster: Photo }) {
-  const film = home.heroFilm;
+async function Hero({ reel }: { reel: Project[] }) {
+  const still = await resolvePhoto(reel[0]?.background?.firstFrame ?? home.introPhotos[0]);
+  const films = reel.map((p) => ({
+    title: p.title,
+    duration: p.duration,
+    video: p.video!,
+    poster: p.cover.src,
+    loop: p.background!.loop,
+    loopSmall: p.background!.loopSmall,
+  }));
   const mark = (
     <>
       Tejzzz<span className="align-[0.42em] text-[0.42em] leading-none tracking-normal">®</span>
     </>
   );
   return (
-    <section className="relative isolate flex min-h-[calc(100svh-4rem)] flex-col overflow-hidden border-b border-line md:min-h-[calc(100svh-5.5rem)]">
-      <div className="photo-open absolute inset-0 isolate -z-10 bg-ink">
-        <Picture photo={poster} fill sizes="100vw" preload decorative className="-z-10 object-cover" />
-        <HeroVideo src={film.loop} small={film.loopSmall} />
-        {/* Holds the footage back so the headline stays readable over bright shots. */}
-        <div className="absolute inset-0 -z-10 bg-ink/50" />
-      </div>
-      <div className="gutter flex flex-1 flex-col justify-between gap-8 pt-6 pb-8 md:flex-row md:pt-5">
-        <h1 className="type-heading">
-          {home.headline.map((line, i) => (
-            <span key={line} className="-mb-[0.18em] block overflow-hidden pb-[0.18em]">
-              <span className="line-up block" style={{ "--n": i } as React.CSSProperties}>
-                {line}{" "}
+    <HeroReel films={films}>
+      <section className="relative isolate flex min-h-[calc(100svh-4rem)] flex-col overflow-hidden border-b border-line md:min-h-[calc(100svh-5.5rem)]">
+        <div className="photo-open absolute inset-0 isolate -z-10 bg-ink">
+          <Picture photo={still} fill sizes="100vw" preload decorative className="-z-10 object-cover" />
+          {films.length > 0 && <ReelBackground />}
+          {/* Holds the footage back so the headline stays readable over bright shots. */}
+          <div className="absolute inset-0 -z-10 bg-ink/50" />
+        </div>
+        <div className="gutter flex flex-1 flex-col justify-between gap-8 pt-6 pb-8 md:flex-row md:pt-5">
+          <h1 className="type-heading">
+            {home.headline.map((line, i) => (
+              <span key={line} className="-mb-[0.18em] block overflow-hidden pb-[0.18em]">
+                <span className="line-up block" style={{ "--n": i } as React.CSSProperties}>
+                  {line}{" "}
+                </span>
               </span>
+            ))}
+            <span className="sr-only">
+              {site.name}, {site.roles.join(", ")}
             </span>
-          ))}
-          <span className="sr-only">
-            {site.name}, {site.roles.join(", ")}
-          </span>
-        </h1>
-        <div className="tile-swing self-end md:self-start md:pt-2">
-          <PlayFilm label="Watch with sound" film={{ title: film.title, meta: film.duration, video: film.full, poster: poster.src }}>
-            <span className={pillClass}>
-              <Roll>Watch with sound</Roll>
-            </span>
-          </PlayFilm>
+          </h1>
+          <div className="tile-swing self-end md:self-start md:pt-2">{films.length > 0 && <ReelButton />}</div>
         </div>
-      </div>
-      <div className="strip-in">
-        <Ticker words={["Photography", "Film", "Creative Direction", "Editing"]} />
-      </div>
-      <HeroTilt>
-        <div aria-hidden className="name-land relative py-[0.09em] text-center text-[min(26vw,39svh)] leading-[0.98] font-semibold tracking-[-0.0573em] whitespace-nowrap text-red">
-          <p className="name-ghost">{mark}</p>
-          <p className="name-wipe absolute inset-0 py-[0.09em]">{mark}</p>
+        <div className="strip-in">
+          <Ticker words={["Photography", "Film", "Creative Direction", "Editing"]} />
         </div>
-      </HeroTilt>
-    </section>
+        <HeroTilt>
+          <div
+            aria-hidden
+            className="name-land relative py-[0.09em] text-center text-[min(26vw,39svh)] leading-[0.98] font-semibold tracking-[-0.0573em] whitespace-nowrap text-red"
+          >
+            <p className="name-ghost">{mark}</p>
+            <p className="name-wipe absolute inset-0 py-[0.09em]">{mark}</p>
+          </div>
+        </HeroTilt>
+      </section>
+    </HeroReel>
   );
 }
