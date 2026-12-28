@@ -35,7 +35,7 @@ Image sizes and blur previews are read from the files. A wrong path stops the bu
 
 ## Change the opening film
 
-Replace the four files in `public/media/hero/`, keeping their names, and update `heroFilm` in `src/content/site.ts` (title, length, description of the first frame). From a finished edit, [ffmpeg](https://ffmpeg.org) makes all four:
+Replace the files in `public/media/hero/` and update `heroFilm` in `src/content/site.ts`: title, length, description of the first frame, and `full`, which is the version with sound. From a finished edit, [ffmpeg](https://ffmpeg.org) makes them all:
 
 ```bash
 ffmpeg -i edit.mov -an -vf scale=1600:-2 -c:v libx264 -crf 27 -preset slow -pix_fmt yuv420p -movflags +faststart public/media/hero/loop.mp4

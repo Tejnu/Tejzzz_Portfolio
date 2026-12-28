@@ -34,13 +34,13 @@ export const home = {
   headline: ["Frames, Motion,", "and Stories That", "Connect and Leave a", "Bold イメージ."],
   /** The edit that plays full screen when the site opens. See "Change the opening film" in the README. */
   heroFilm: {
-    title: "Current edit",
+    title: "IMBOX Protection",
     duration: "0:25",
     /** Silent versions for the background: about 1600 px wide, and 960 px for phones. */
     loop: "/media/hero/loop.mp4",
     loopSmall: "/media/hero/loop-small.mp4",
     /** Full quality with sound, for the player. A YouTube or Vimeo link also works. */
-    full: "/media/hero/full.mp4",
+    full: "/media/imbox-protection/film.mp4",
     /** First frame, shown while the film loads. */
     poster: { src: "/media/hero/poster.jpg", alt: "Close view of the label on a knitted shoe" },
   },
@@ -94,6 +94,7 @@ export const collaborations = [
   { name: "ISAC", work: "Nanditha Tiwari, Simar Kaur", slug: "nanditha-tiwari" },
   { name: "Uphoria 2K26", work: "Harrdy Sandhu, Bismil", slug: "bismil" },
   { name: "PANACHE", work: "Fashion", slug: "fashion" },
+  { name: "IMBOX Protection", work: "Product film", slug: "imbox-protection" },
 ];
 
 /** Awards, features, exhibitions. The section stays hidden while this is empty. */
