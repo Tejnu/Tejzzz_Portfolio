@@ -136,7 +136,7 @@ export const faq = [
 
 /** Photos in the moving strip above the footer. */
 export const closingStrip = [
-  { src: "/media/fashion/04.jpg", alt: "" },
+  { src: "/media/fashion/monochrome.jpg", alt: "" },
   { src: "/media/singles/bus-window.jpg", alt: "" },
   { src: "/media/simar-kaur/06.jpg", alt: "" },
   { src: "/media/singles/lake-hills.jpg", alt: "" },

@@ -31,7 +31,7 @@ export default async function WorkPage() {
               project={p}
               n={i + 1}
               sizes="(max-width: 768px) 100vw, 50vw"
-              aspect={p.cover.height > p.cover.width ? "aspect-[4/5]" : "aspect-[5/4]"}
+              aspect="aspect-[1/1]"
             />
           </Reveal>
         ))}
