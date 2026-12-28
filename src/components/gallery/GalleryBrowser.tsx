@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { photoCategories, type GalleryPhoto, type PhotoCategory } from "@/content/types";
 import { PhotoSet } from "./PhotoSet";
 
-const slug = (c: string) => c.toLowerCase().replace(/ /g, "-");
+const slug = (c: string) => c.toLowerCase().replace(/[^a-z]+/g, "-");
 
 /** Category filter and photo grid. The filter lives in the URL, so a filtered view can be shared. */
 export function GalleryBrowser({ photos }: { photos: GalleryPhoto[] }) {

@@ -10,6 +10,36 @@ import type { FilmPlaceholder, ProjectInput } from "./types";
 export const projects: ProjectInput[] = [
   {
     type: "photo",
+    slug: "campus-beats",
+    title: "Campus Beats",
+    category: "Promotions & Marketing",
+    year: "2026",
+    date: "30 April 2026",
+    client: "ISAC",
+    location: "Bennett University, Greater Noida",
+    duration: "4 hours",
+    description: "Promotional event for the series Campus Beats Returns, followed from the campus walk to the stage.",
+    featured: true,
+    cover: {
+      src: "/media/campus-beats/01.jpg",
+      alt: "Performer in a Campus Beats jersey in mid-leap on stage as castmates react behind",
+    },
+    gallery: [
+      { src: "/media/campus-beats/02.jpg", alt: "Four people in Campus Beats jerseys laughing together outside a glass building" },
+      { src: "/media/campus-beats/03.jpg", alt: "Group in Campus Beats jerseys walking through the university campus" },
+      { src: "/media/campus-beats/04.jpg", alt: "Four people in Campus Beats jerseys posing side by side against a pale wall" },
+      { src: "/media/campus-beats/05.jpg", alt: "Two people in Campus Beats jerseys laughing on stage in front of the series poster" },
+      { src: "/media/campus-beats/06.jpg", alt: "Two people in Campus Beats jerseys playing up to each other on stage with microphones" },
+      { src: "/media/campus-beats/07.jpg", alt: "Two people in Campus Beats jerseys dancing on stage with students behind them" },
+      {
+        src: "/media/campus-beats/08.jpg",
+        alt: "Four people seen from behind facing a packed hall, jerseys reading Paras Kalnawat, Shruti Sinha, Shantanu and Sahaj, one making a heart with both hands",
+        caption: "Facing the crowd",
+      },
+    ],
+  },
+  {
+    type: "photo",
     slug: "nanditha-tiwari",
     title: "Nanditha Tiwari",
     category: "Events",
