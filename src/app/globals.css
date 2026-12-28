@@ -1,0 +1,308 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #000;
+  --color-paper: #fff;
+  --color-mute: #999;
+  --color-soft: #bbb;
+  --color-line: #242424;
+  --color-red: #f21111;
+  --font-sans: var(--font-inter), "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+  --font-neue: "HelveticaNeue-Medium", "Helvetica Neue", Helvetica, var(--font-inter), sans-serif;
+  --radius-frame: 10px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Type scale, measured on the original site at 1440px and made fluid. */
+@utility type-giant {
+  font-size: clamp(4.25rem, 14.44vw, 17.5rem);
+  font-weight: 600;
+  letter-spacing: -0.0385em;
+  line-height: 0.81;
+}
+@utility type-statement {
+  font-size: clamp(2.6rem, 5.5vw, 6.5rem);
+  font-weight: 500;
+  letter-spacing: -0.0266em;
+  line-height: 1;
+}
+@utility type-heading {
+  font-size: clamp(1.625rem, 3.4vw, 4rem);
+  font-weight: 500;
+  letter-spacing: -0.0163em;
+  line-height: 1.033;
+}
+@utility type-lead {
+  font-family: var(--font-neue);
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.0136em;
+  line-height: 1.39;
+}
+@utility type-title {
+  font-size: 1.1875rem;
+  font-weight: 500;
+  line-height: 1.33;
+}
+@utility type-body {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+@utility type-small {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.007em;
+  line-height: 1.22;
+}
+@utility type-label {
+  font-size: 0.8125rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+@utility gutter {
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 1.5rem;
+  }
+}
+
+/* Digits and © from Inter Display with the slashed zero, which Google's Inter leaves out. */
+@font-face {
+  font-family: "Inter Year";
+  src: url("/fonts/inter-year.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    overflow-x: clip;
+  }
+  button {
+    cursor: pointer;
+  }
+  ::selection {
+    background: var(--color-red);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-red);
+    outline-offset: 3px;
+  }
+  dialog {
+    max-width: none;
+    max-height: none;
+  }
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee var(--marquee-time, 40s) linear infinite;
+}
+
+/* Opening sequence, in the order of the original site: a dark ghost of the name slides in, red wipes
+   across it, then it grows, drops and skews into place while everything else arrives. CSS only, so it
+   runs before any JavaScript. Returning to the homepage (.visited, see template.tsx) skips it. */
+@keyframes name-ghost {
+  from {
+    opacity: 0;
+    transform: translateY(-110%);
+  }
+}
+@keyframes name-wipe {
+  from {
+    clip-path: inset(-20% 105% -20% -5%);
+  }
+}
+@keyframes name-land {
+  from {
+    transform: translateY(-40svh) scale(0.6) skewX(0deg) rotate(0deg);
+  }
+}
+@keyframes photo-open {
+  from {
+    clip-path: inset(50% 0 50% 0);
+  }
+}
+@keyframes line-up {
+  from {
+    transform: translateY(110%);
+  }
+}
+/* The film tile swings in on its edge. */
+@keyframes tile-swing {
+  from {
+    opacity: 0;
+    transform: perspective(700px) translateX(60px) rotateY(-75deg);
+  }
+}
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+.name-land {
+  transform: translateY(0) scale(1) skewX(-4deg) rotate(-1.6deg);
+  animation: name-land 0.95s 2s cubic-bezier(0.6, 0, 0.1, 1) both;
+}
+.name-ghost {
+  opacity: 0.13;
+  animation: name-ghost 1.2s 0.1s var(--ease-out) both;
+}
+.name-wipe {
+  clip-path: inset(-20% -20% -20% -5%);
+  animation: name-wipe 0.65s 1.3s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+.photo-open {
+  clip-path: inset(0);
+  animation: photo-open 1.1s 2.3s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+.tile-swing {
+  animation: tile-swing 1.2s 2.6s var(--ease-out) both;
+}
+.line-up {
+  animation: line-up 0.9s calc(2.7s + var(--n, 0) * 0.08s) var(--ease-out) both;
+}
+.strip-in {
+  animation: fade 0.5s 3.1s both;
+}
+.header-in {
+  animation: drop-in 0.8s 2.8s var(--ease-out) both;
+}
+.visited :is(.name-land, .name-ghost, .name-wipe, .photo-open, .tile-swing, .line-up, .strip-in) {
+  animation: none;
+}
+.rise {
+  animation: rise 0.9s var(--ease-out) both;
+}
+
+/* Spiral of photographs. --u is one helix unit, --p the photo at the front, --i this photo. */
+.helix {
+  --u: min(1.05px, 100vw / 560, 100svh / 760);
+  --turn: 45deg;
+  --rise: 215;
+  --radius: 640; /* wide enough that neighbouring photos never cut through each other */
+  perspective: calc(1600 * var(--u));
+}
+.helix-column {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(-1 * var(--radius) * var(--u))) translateY(calc(var(--p) * -1 * var(--rise) * var(--u)))
+    rotateY(calc(var(--p) * -1 * var(--turn)));
+}
+.helix-frame {
+  position: absolute;
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  overflow: hidden;
+  border-radius: var(--radius-frame);
+  transform: translate(-50%, -50%) translateY(calc(var(--i) * var(--rise) * var(--u))) rotateY(calc(var(--i) * var(--turn)))
+    translateZ(calc(var(--radius) * var(--u)));
+  filter: brightness(calc(0.62 + 0.38 * cos((var(--i) - var(--p)) * var(--turn))));
+}
+
+/* Films on an arc. --d is a slide's distance from the front (negative is left), --a the same without sign. */
+.deck {
+  position: relative;
+  height: min(62vw * 9 / 16, 72svh);
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  overflow: clip;
+  overflow-clip-margin: 40px;
+  cursor: grab;
+}
+.deck:active {
+  cursor: grabbing;
+}
+.deck-slide {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-frame);
+  overflow: hidden;
+  background: var(--color-ink);
+  transform: translateX(calc(-50% + var(--d) * 62%)) translateZ(calc(var(--a) * -340px)) rotateY(calc(var(--d) * -34deg));
+  filter: brightness(calc(1 - var(--a) * 0.3));
+  opacity: calc(3 - var(--a));
+  transition:
+    transform 0.9s var(--ease-out),
+    filter 0.9s var(--ease-out),
+    opacity 0.6s linear;
+}
+@media (width < 48rem) {
+  .deck {
+    height: calc(84vw * 3 / 4);
+    perspective: 800px;
+  }
+  .deck-slide {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* Page change: a black sheet with the white strip on its edge lifts away. */
+@keyframes sheet {
+  to {
+    transform: translateY(-102%);
+    visibility: hidden;
+  }
+}
+.page-sheet {
+  animation: sheet 0.8s 0.05s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+/* Diagonal hatch from the original project cards. */
+.hatch {
+  background-color: rgb(255 255 255 / 0.06);
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 9px,
+    rgb(255 255 255 / 0.09) 9px 10px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,158 @@
+import type { FilmPlaceholder, ProjectInput } from "./types";
+
+/**
+ * EVERY PROJECT LIVES HERE.
+ *
+ * To add one: put the photos in /public/media/<slug>/, copy a block below and edit it.
+ * The project then appears in Work, the Gallery or Films, the sitemap, and gets its own page.
+ * Order here is the order on the site.
+ */
+export const projects: ProjectInput[] = [
+  {
+    type: "photo",
+    slug: "nanditha-tiwari",
+    title: "Nanditha Tiwari",
+    category: "Events",
+    year: "2025",
+    date: "13 September 2025",
+    client: "ISAC",
+    location: "Bennett University, Greater Noida",
+    duration: "4 hours",
+    description: "Live performance coverage of Nanditha Tiwari at Bennett University, photographed for ISAC.",
+    featured: true,
+    cover: {
+      src: "/media/nanditha-tiwari/02.jpg",
+      alt: "Nanditha Tiwari seen from behind on stage, arm outstretched towards a crowd holding up phone lights",
+      caption: "Facing the crowd",
+    },
+    gallery: [
+      { src: "/media/nanditha-tiwari/01.jpg", alt: "Nanditha Tiwari singing in profile under violet stage light" },
+      { src: "/media/nanditha-tiwari/03.jpg", alt: "Nanditha Tiwari singing with eyes closed in purple haze" },
+      { src: "/media/nanditha-tiwari/04.jpg", alt: "Close view of Nanditha Tiwari singing against green stage lights" },
+    ],
+  },
+  {
+    type: "photo",
+    slug: "simar-kaur",
+    title: "Simar Kaur",
+    category: "Events",
+    year: "2025",
+    date: "13 September 2025",
+    client: "ISAC",
+    location: "Bennett University, Greater Noida",
+    duration: "12 hours",
+    description: "Full-day event coverage for ISAC at Bennett University, built around Simar Kaur's live set.",
+    featured: true,
+    cover: {
+      src: "/media/simar-kaur/01.jpg",
+      alt: "Simar Kaur singing in a blue satin jacket against a deep blue backdrop",
+    },
+    gallery: [
+      { src: "/media/simar-kaur/02.jpg", alt: "Simar Kaur leaning over a lyric stand mid-song, her name lit on the screen behind" },
+      { src: "/media/simar-kaur/03.jpg", alt: "Simar Kaur with both arms thrown wide in front of red stage screens" },
+      { src: "/media/simar-kaur/04.jpg", alt: "Simar Kaur in glasses singing in soft violet light" },
+      { src: "/media/simar-kaur/05.jpg", alt: "Simar Kaur singing with one hand to her face, red light behind her" },
+      { src: "/media/simar-kaur/06.jpg", alt: "Silhouette making a heart shape overhead against a patterned red screen", caption: "Closing the set" },
+    ],
+  },
+  {
+    type: "photo",
+    slug: "harrdy-sandhu",
+    title: "Harrdy Sandhu",
+    category: "Events",
+    year: "2025",
+    date: "16 February 2025",
+    client: "Uphoria 2K26",
+    location: "Bennett University, Greater Noida",
+    duration: "4 hours",
+    description: "Harrdy Sandhu live at Uphoria, Bennett University. A black and white series.",
+    video: "https://www.youtube.com/watch?v=36ijFVzEG-4",
+    featured: true,
+    cover: {
+      src: "/media/harrdy-sandhu/01.jpg",
+      alt: "Harrdy Sandhu in sunglasses and a black vest, smiling on stage, in black and white",
+    },
+    gallery: [
+      { src: "/media/harrdy-sandhu/02.jpg", alt: "Harrdy Sandhu singing into the microphone under the tent roof, in black and white" },
+      { src: "/media/harrdy-sandhu/03.jpg", alt: "Harrdy Sandhu performing beside another performer who is clapping" },
+      { src: "/media/harrdy-sandhu/04.jpg", alt: "Harrdy Sandhu singing with the microphone held high" },
+      { src: "/media/harrdy-sandhu/05.jpg", alt: "Harrdy Sandhu centre stage in bright backlight with a guitarist behind" },
+    ],
+  },
+  {
+    type: "photo",
+    slug: "bismil",
+    title: "Bismil",
+    category: "Events",
+    year: "2026",
+    date: "15 February 2026",
+    client: "Uphoria 2K26",
+    location: "Bennett University, Greater Noida",
+    duration: "4 hours",
+    description: "Bismil live at Uphoria 2K26, Bennett University. A black and white series.",
+    featured: true,
+    cover: {
+      src: "/media/bismil/01.jpg",
+      alt: "Bismil smiling in an embroidered black kurta under stage rigging, in black and white",
+    },
+    gallery: [
+      { src: "/media/bismil/02.jpg", alt: "Bismil on stage as confetti falls and a flag waves over the crowd" },
+      { src: "/media/bismil/03.jpg", alt: "Bismil singing with a starburst of stage light behind him" },
+      { src: "/media/bismil/04.jpg", alt: "Bismil singing in profile through haze and light beams" },
+      { src: "/media/bismil/05.jpg", alt: "Performer on stage with one arm raised to a packed crowd, lit by a single bright light" },
+    ],
+  },
+  {
+    type: "photo",
+    slug: "fashion",
+    title: "Fashion",
+    category: "Fashion",
+    client: "PANACHE",
+    location: "Bennett University, Greater Noida",
+    duration: "4 hours",
+    description: "Low-key model portraits made for PANACHE. Hard shadow, black ground.",
+    featured: true,
+    cover: {
+      src: "/media/fashion/01.jpg",
+      alt: "Black and white portrait of a model with chin-length dark hair looking past the camera",
+    },
+    gallery: [
+      { src: "/media/fashion/02.jpg", alt: "Model's face crossed by a narrow band of warm light" },
+      { src: "/media/fashion/03.jpg", alt: "Black and white portrait of a shirtless model looking down, face in shadow" },
+      { src: "/media/fashion/04.jpg", alt: "Model in a black T-shirt facing the camera against black", category: "Portraits" },
+    ],
+  },
+  {
+    type: "film",
+    slug: "harrdy-sandhu-film",
+    title: "Harrdy",
+    category: "Artist Performance",
+    year: "2025",
+    client: "Uphoria 2K26",
+    location: "Bennett University, Greater Noida",
+    duration: "0:37",
+    description: "A 37-second performance cut of Harrdy Sandhu live at Uphoria.",
+    video: "https://www.youtube.com/watch?v=36ijFVzEG-4",
+    featured: true,
+    cover: {
+      src: "/media/harrdy-sandhu/05.jpg",
+      alt: "Harrdy Sandhu centre stage in bright backlight with a guitarist behind",
+    },
+    gallery: [
+      { src: "/media/harrdy-sandhu/03.jpg", alt: "Harrdy Sandhu performing beside another performer who is clapping" },
+      { src: "/media/harrdy-sandhu/04.jpg", alt: "Harrdy Sandhu singing with the microphone held high" },
+    ],
+  },
+];
+
+/**
+ * Empty slots on the Films page, labelled as placeholders so nobody mistakes them for work.
+ * Delete a line once you have added a real film in that category.
+ */
+export const filmPlaceholders: FilmPlaceholder[] = [
+  { category: "Event Aftermovie", description: "Slot for an event aftermovie." },
+  { category: "Travel Film", description: "Slot for a cinematic travel film." },
+  { category: "Brand Video", description: "Slot for a brand video." },
+  { category: "Short-form", description: "Slot for a reel or short." },
+  { category: "Creative Project", description: "Slot for a personal or experimental piece." },
+];
