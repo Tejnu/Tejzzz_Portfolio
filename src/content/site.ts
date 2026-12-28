@@ -90,7 +90,7 @@ export const experience = [
 
 /** Organisations you have worked with. `slug` links to the project. */
 export const collaborations = [
-  { name: "ISAC", work: "Campus Beats, Nanditha Tiwari, Simar Kaur", slug: "campus-beats" },
+  { name: "ISAC", work: "Campus Beats, Simar Kaur, Nanditha Tiwari", slug: "campus-beats" },
   { name: "Uphoria 2K26", work: "Harrdy Sandhu, Bismil", slug: "bismil" },
   { name: "PANACHE", work: "Fashion", slug: "fashion" },
   { name: "IMBOX Protection", work: "Product film", slug: "imbox-protection" },
