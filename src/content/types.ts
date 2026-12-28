@@ -5,6 +5,7 @@ export const photoCategories = [
   "Street Photography",
   "Travel",
   "Lifestyle",
+  "Promotions & Marketing",
   "Commercial",
 ] as const;
 
