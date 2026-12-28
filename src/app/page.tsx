@@ -4,16 +4,17 @@ import { Picture } from "@/components/media/Picture";
 import { MarqueeTitle } from "@/components/motion/Marquee";
 import { Parallax } from "@/components/motion/Parallax";
 import { LetterTitle, Reveal } from "@/components/motion/Reveal";
-import { HeroTilt, Tilt } from "@/components/motion/Tilt";
+import { HeroTilt } from "@/components/motion/Tilt";
 import { ContactCta } from "@/components/sections/ContactCta";
 import { Experience } from "@/components/sections/Experience";
 import { Helix } from "@/components/sections/Helix";
+import { HeroVideo } from "@/components/sections/HeroVideo";
 import { Profile } from "@/components/sections/Profile";
 import { ProjectCard } from "@/components/sections/ProjectCard";
 import { Services } from "@/components/sections/Services";
-import { PillLink, SectionLabel, Ticker } from "@/components/ui";
+import { pillClass, PillLink, Roll, SectionLabel, Ticker } from "@/components/ui";
 import { home, site } from "@/content/site";
-import type { Project } from "@/content/types";
+import type { Photo } from "@/content/types";
 import { resolvePhoto, resolvePhotos } from "@/lib/media";
 import { getGallery, getProjects } from "@/lib/projects";
 
@@ -30,17 +31,16 @@ export default async function Home() {
   const [projects, gallery, hero, intro] = await Promise.all([
     getProjects(),
     getGallery(),
-    resolvePhoto(home.heroPhoto),
+    resolvePhoto(home.heroFilm.poster),
     resolvePhotos(home.introPhotos),
   ]);
   const works = projects.filter((p) => p.featured && p.type === "photo");
   const films = projects.filter((p) => p.featured && p.type === "film" && p.video);
-  const heroFilm = projects.find((p) => p.slug === home.heroFilm && p.video);
   const wide = gallery.filter((p) => !p.project && p.width > p.height).slice(0, 8);
 
   return (
     <>
-      <Hero hero={hero} film={heroFilm} />
+      <Hero poster={hero} />
 
       <section className="pt-10 md:pt-0">
         <div className="mt-14 md:mt-24">
@@ -140,7 +140,8 @@ export default async function Home() {
   );
 }
 
-function Hero({ hero, film }: { hero: Awaited<ReturnType<typeof resolvePhoto>>; film?: Project }) {
+function Hero({ poster }: { poster: Photo }) {
+  const film = home.heroFilm;
   const mark = (
     <>
       Tejzzz<span className="align-[0.42em] text-[0.42em] leading-none tracking-normal">®</span>
@@ -148,8 +149,11 @@ function Hero({ hero, film }: { hero: Awaited<ReturnType<typeof resolvePhoto>>; 
   );
   return (
     <section className="relative isolate flex min-h-[calc(100svh-4rem)] flex-col overflow-hidden border-b border-line md:min-h-[calc(100svh-5.5rem)]">
-      <div className="photo-open absolute inset-0 -z-10 bg-ink">
-        <Picture photo={hero} fill sizes="100vw" preload className="object-cover object-[50%_60%] opacity-65" />
+      <div className="photo-open absolute inset-0 isolate -z-10 bg-ink">
+        <Picture photo={poster} fill sizes="100vw" preload decorative className="-z-10 object-cover" />
+        <HeroVideo src={film.loop} small={film.loopSmall} />
+        {/* Holds the footage back so the headline stays readable over bright shots. */}
+        <div className="absolute inset-0 -z-10 bg-ink/50" />
       </div>
       <div className="gutter flex flex-1 flex-col justify-between gap-8 pt-6 pb-8 md:flex-row md:pt-5">
         <h1 className="type-heading">
@@ -164,21 +168,13 @@ function Hero({ hero, film }: { hero: Awaited<ReturnType<typeof resolvePhoto>>; 
             {site.name}, {site.roles.join(", ")}
           </span>
         </h1>
-        {film && (
-          <div className="tile-swing w-52 self-end md:mr-[5%] md:w-[clamp(15rem,24vw,26rem)] md:self-start md:pt-3">
-            <PlayFilm film={{ title: film.title, meta: [film.category, film.year].filter(Boolean).join(", "), video: film.video!, poster: film.cover.src }}>
-              <Tilt max={14}>
-                <span className="relative block aspect-video overflow-hidden rounded-frame">
-                  <Picture photo={film.cover} fill sizes="24vw" decorative className="object-cover" />
-                </span>
-              </Tilt>
-              <span className="type-small mt-2 flex justify-between">
-                <span>Play film</span>
-                <span>{film.duration}</span>
-              </span>
-            </PlayFilm>
-          </div>
-        )}
+        <div className="tile-swing self-end md:self-start md:pt-2">
+          <PlayFilm label="Watch with sound" film={{ title: film.title, meta: film.duration, video: film.full, poster: poster.src }}>
+            <span className={pillClass}>
+              <Roll>Watch with sound</Roll>
+            </span>
+          </PlayFilm>
+        </div>
       </div>
       <div className="strip-in">
         <Ticker words={["Photography", "Film", "Creative Direction", "Editing"]} />

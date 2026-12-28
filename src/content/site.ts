@@ -32,10 +32,18 @@ export const socials = [
 
 export const home = {
   headline: ["Frames, Motion,", "and Stories That", "Connect and Leave a", "Bold イメージ."],
-  /** Full-screen opening photograph. */
-  heroPhoto: { src: "/media/bismil/05.jpg", alt: "Performer on stage with one arm raised to a packed crowd" },
-  /** The film that opens from the hero. Use a project slug. */
-  heroFilm: "harrdy-sandhu-film",
+  /** The edit that plays full screen when the site opens. See "Change the opening film" in the README. */
+  heroFilm: {
+    title: "Current edit",
+    duration: "0:25",
+    /** Silent versions for the background: about 1600 px wide, and 960 px for phones. */
+    loop: "/media/hero/loop.mp4",
+    loopSmall: "/media/hero/loop-small.mp4",
+    /** Full quality with sound, for the player. A YouTube or Vimeo link also works. */
+    full: "/media/hero/full.mp4",
+    /** First frame, shown while the film loads. */
+    poster: { src: "/media/hero/poster.jpg", alt: "Close view of the label on a knitted shoe" },
+  },
   intro: "3+ years™ of discipline behind every frame, pressure behind every pixel.",
   introPhotos: [
     { src: "/media/profile/jacket.jpg", alt: "Man in sunglasses and a green varsity jacket with headphones around his neck" },

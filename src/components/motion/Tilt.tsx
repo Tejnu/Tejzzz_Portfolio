@@ -54,7 +54,7 @@ export function HeroTilt({ children }: { children: React.ReactNode }) {
   }, [still, px, py]);
 
   return (
-    <div className="perspective-[1100px]">
+    <div className="pointer-events-none perspective-[1100px]">
       <motion.div style={still ? undefined : { rotateX, rotateY }}>{children}</motion.div>
     </div>
   );

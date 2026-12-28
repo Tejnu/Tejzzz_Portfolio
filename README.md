@@ -33,6 +33,17 @@ Open http://localhost:3000. `npm run build` makes the production version.
 
 Image sizes and blur previews are read from the files. A wrong path stops the build and names the file.
 
+## Change the opening film
+
+Replace the four files in `public/media/hero/`, keeping their names, and update `heroFilm` in `src/content/site.ts` (title, length, description of the first frame). From a finished edit, [ffmpeg](https://ffmpeg.org) makes all four:
+
+```bash
+ffmpeg -i edit.mov -an -vf scale=1600:-2 -c:v libx264 -crf 27 -preset slow -pix_fmt yuv420p -movflags +faststart public/media/hero/loop.mp4
+ffmpeg -i edit.mov -an -vf scale=960:-2 -c:v libx264 -crf 28 -preset slow -pix_fmt yuv420p -movflags +faststart public/media/hero/loop-small.mp4
+ffmpeg -i edit.mov -c:v libx264 -crf 21 -preset slow -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart public/media/hero/full.mp4
+ffmpeg -ss 0.1 -i edit.mov -frames:v 1 -q:v 3 public/media/hero/poster.jpg
+```
+
 ## Where things live
 
 | What | File |
