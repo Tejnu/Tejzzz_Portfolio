@@ -220,9 +220,9 @@ export const projects: ProjectInput[] = [
       firstFrame: { src: "/media/motorfest/01.jpg", alt: "" },
     },
     featured: true,
-    cover: { src: "/media/motorfest/01.jpg", alt: "White flame bursting from a superbike exhaust beside the rear wheel" },
+    cover: { src: "/media/motorfest/02.jpg", alt: "Smoke rising from the exhaust of an orange superbike" },
     gallery: [
-      { src: "/media/motorfest/02.jpg", alt: "Smoke rising from the exhaust of an orange superbike" },
+      { src: "/media/motorfest/01.jpg", alt: "White flame bursting from a superbike exhaust beside the rear wheel" },
       { src: "/media/motorfest/04.jpg", alt: "Close view of a lit car headlight in the dark" },
       { src: "/media/motorfest/05.jpg", alt: "Blue saloon car turning through a basement car park" },
       { src: "/media/motorfest/03.jpg", alt: "White car driving through a basement lit purple and red" },
