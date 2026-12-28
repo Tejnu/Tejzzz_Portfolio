@@ -17,15 +17,15 @@ import { home, site } from "@/content/site";
 import type { Photo } from "@/content/types";
 import { resolvePhoto, resolvePhotos } from "@/lib/media";
 import { getGallery, getProjects } from "@/lib/projects";
+import { tileSpans } from "@/lib/tiles";
 
-/** Staggered positions from the original "Featured Works" layout, repeated if there are more projects. */
-const layout = [
-  { box: "md:col-span-6", aspect: "aspect-[4/5] md:aspect-[1/1]", sizes: "50vw", drift: 0 },
-  { box: "md:col-span-4 md:col-start-9 md:-mt-25", aspect: "aspect-[4/5] md:aspect-[12/11]", sizes: "34vw", drift: 50 },
-  { box: "md:col-span-8 md:col-start-5 md:mt-36", aspect: "aspect-[4/5] md:aspect-[18/13]", sizes: "66vw", drift: 30 },
-  { box: "md:col-span-8 md:mt-40", aspect: "aspect-[4/5] md:aspect-[2/1]", sizes: "66vw", drift: 0 },
-  { box: "md:col-span-4 md:col-start-9 md:mt-28", aspect: "aspect-[4/5]", sizes: "34vw", drift: 50 },
-];
+/** Written out in full so Tailwind can find the class names. */
+const tileWidth: Record<number, string> = {
+  4: "md:col-span-4",
+  5: "md:col-span-5",
+  7: "md:col-span-7",
+  12: "md:col-span-12",
+};
 
 export default async function Home() {
   const [projects, gallery, hero, intro] = await Promise.all([
@@ -35,6 +35,7 @@ export default async function Home() {
     resolvePhotos(home.introPhotos),
   ]);
   const works = projects.filter((p) => p.featured && p.type === "photo");
+  const spans = tileSpans(works.length);
   const films = projects.filter((p) => p.featured && p.type === "film" && p.video);
   const wide = gallery.filter((p) => !p.project && p.width > p.height).slice(0, 8);
 
@@ -69,7 +70,7 @@ export default async function Home() {
       </section>
 
       <section className="pt-28 md:pt-40">
-        <SectionLabel n={3} label="Featured projects" kana="プロジェクト" right="Photography" />
+        <SectionLabel n={3} label="Featured projects" kana="プロジェクト" right="Photos" />
         <div className="border-b border-line py-16 md:py-20">
           <MarqueeTitle text="Featured Works©" />
         </div>
@@ -79,19 +80,21 @@ export default async function Home() {
             <PillLink href="/work">See works</PillLink>
           </div>
         </Reveal>
-        <div className="gutter mt-16 grid items-start gap-x-5 gap-y-14 md:grid-cols-12 md:gap-y-0">
-          {works.map((p, i) => {
-            const l = layout[i % layout.length];
-            return (
-              <Parallax key={p.slug} amount={l.drift} className={l.box}>
-                <ProjectCard project={p} n={i + 1} aspect={l.aspect} sizes={`(max-width: 768px) 100vw, ${l.sizes}`} />
-              </Parallax>
-            );
-          })}
+        <div className="gutter mt-16 grid gap-x-5 gap-y-12 md:mt-20 md:grid-cols-12 md:gap-y-14">
+          {works.map((p, i) => (
+            <Reveal key={p.slug} className={tileWidth[spans[i]]}>
+              <ProjectCard
+                project={p}
+                n={i + 1}
+                aspect="aspect-[4/5] md:aspect-auto md:h-[40vw]"
+                sizes={`(max-width: 768px) 100vw, ${Math.round((spans[i] / 12) * 100)}vw`}
+              />
+            </Reveal>
+          ))}
         </div>
       </section>
 
-      <section className="pt-28 md:pt-52">
+      <section className="pt-28 md:pt-40">
         <SectionLabel n={4} label="Photographs" kana="フォト" right="Travel, street, live" />
         <Helix photos={wide} />
         <div className="flex justify-center pt-12 md:pt-4">
