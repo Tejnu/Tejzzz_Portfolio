@@ -188,6 +188,11 @@ export const projects: ProjectInput[] = [
     description: "Product film for IMBOX Protection, showing its shoe treatment on a pair of Skechers GO WALK.",
     credits: [{ role: "Edit", name: "Tejzzz®" }],
     video: "/media/imbox-protection/film.mp4",
+    background: {
+      loop: "/media/imbox-protection/loop.mp4",
+      loopSmall: "/media/imbox-protection/loop-small.mp4",
+      firstFrame: { src: "/media/imbox-protection/first-frame.jpg", alt: "" },
+    },
     featured: true,
     cover: {
       src: "/media/imbox-protection/01.jpg",
@@ -197,6 +202,30 @@ export const projects: ProjectInput[] = [
       { src: "/media/imbox-protection/02.jpg", alt: "Brown liquid beading and running off the toe of a pale knitted shoe" },
       { src: "/media/imbox-protection/03.jpg", alt: "Jet of dark liquid splashing against a knitted shoe" },
       { src: "/media/imbox-protection/04.jpg", alt: "Water washing mud from the toe of a knitted shoe" },
+    ],
+  },
+  {
+    type: "film",
+    slug: "motorfest",
+    title: "Motorfest",
+    category: "Event Aftermovie",
+    year: "2026",
+    duration: "0:15",
+    description: "A 15-second edit of Motorfest: cars, superbikes and stunts in a neon-lit basement.",
+    credits: [{ role: "Edit", name: "Tejzzz®" }],
+    video: "/media/motorfest/film.mp4",
+    background: {
+      loop: "/media/motorfest/loop.mp4",
+      loopSmall: "/media/motorfest/loop-small.mp4",
+      firstFrame: { src: "/media/motorfest/01.jpg", alt: "" },
+    },
+    featured: true,
+    cover: { src: "/media/motorfest/02.jpg", alt: "Smoke rising from the exhaust of an orange superbike" },
+    gallery: [
+      { src: "/media/motorfest/01.jpg", alt: "White flame bursting from a superbike exhaust beside the rear wheel" },
+      { src: "/media/motorfest/04.jpg", alt: "Close view of a lit car headlight in the dark" },
+      { src: "/media/motorfest/05.jpg", alt: "Blue saloon car turning through a basement car park" },
+      { src: "/media/motorfest/03.jpg", alt: "White car driving through a basement lit purple and red" },
     ],
   },
   {
@@ -227,7 +256,6 @@ export const projects: ProjectInput[] = [
  * Delete a line once you have added a real film in that category.
  */
 export const filmPlaceholders: FilmPlaceholder[] = [
-  { category: "Event Aftermovie", description: "Slot for an event aftermovie." },
   { category: "Travel Film", description: "Slot for a cinematic travel film." },
   { category: "Short-form", description: "Slot for a reel or short." },
   { category: "Creative Project", description: "Slot for a personal or experimental piece." },

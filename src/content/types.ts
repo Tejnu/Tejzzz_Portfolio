@@ -48,6 +48,15 @@ interface ProjectBase {
   location?: string;
   duration?: string;
   credits?: { role: string; name: string }[];
+  /** Silent copies of a film. Give a film these and it joins the reel that plays when the site opens. */
+  background?: {
+    /** About 1600 px wide. */
+    loop: string;
+    /** About 960 px wide, for phones. */
+    loopSmall: string;
+    /** First frame, shown while the reel loads. Only the first film's is used. */
+    firstFrame: PhotoInput;
+  };
   /** Show on the homepage. */
   featured?: boolean;
 }

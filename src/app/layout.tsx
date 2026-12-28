@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { CursorLabel } from "@/components/motion/CursorLabel";
+import { Cursor } from "@/components/motion/Cursor";
 import { Providers } from "@/components/motion/Providers";
 import { contact, site, socials } from "@/content/site";
 import "./globals.css";
@@ -49,7 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {children}
           </main>
           <Footer />
-          <CursorLabel />
+          <Cursor />
         </Providers>
       </body>
     </html>
