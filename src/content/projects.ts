@@ -21,11 +21,11 @@ export const projects: ProjectInput[] = [
     description: "Promotional event for the series Campus Beats Returns, followed from the campus walk to the stage.",
     featured: true,
     cover: {
-      src: "/media/campus-beats/01.jpg",
-      alt: "Performer in a Campus Beats jersey in mid-leap on stage as castmates react behind",
+      src: "/media/campus-beats/02.jpg",
+      alt: "Four people in Campus Beats jerseys laughing together outside a glass building",
     },
     gallery: [
-      { src: "/media/campus-beats/02.jpg", alt: "Four people in Campus Beats jerseys laughing together outside a glass building" },
+      { src: "/media/campus-beats/01.jpg", alt: "Performer in a Campus Beats jersey in mid-leap on stage as castmates react behind" },
       { src: "/media/campus-beats/03.jpg", alt: "Group in Campus Beats jerseys walking through the university campus" },
       { src: "/media/campus-beats/04.jpg", alt: "Four people in Campus Beats jerseys posing side by side against a pale wall" },
       { src: "/media/campus-beats/05.jpg", alt: "Two people in Campus Beats jerseys laughing on stage in front of the series poster" },

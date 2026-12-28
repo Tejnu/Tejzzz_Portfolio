@@ -62,7 +62,7 @@ export default async function ProjectPage({ params }: Props) {
         {isFilm && project.video ? (
           <FilmPoster project={project} preload aspect="aspect-[4/3] md:aspect-video" />
         ) : (
-          <div className={`relative overflow-hidden rounded-frame ${cover.height > cover.width ? "aspect-[4/5] md:aspect-[16/11]" : "aspect-[4/5] md:aspect-[3/2]"}`}>
+          <div className={`relative overflow-hidden rounded-frame ${cover.height > cover.width ? "aspect-[4/5] md:aspect-[16/11]" : "aspect-[3/2]"}`}>
             <Picture photo={cover} fill sizes="100vw" preload className="object-cover object-[50%_35%]" />
           </div>
         )}
