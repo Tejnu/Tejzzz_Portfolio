@@ -27,7 +27,6 @@ export const contact = {
 
 export const socials = [
   { label: "Instagram", href: "https://www.instagram.com/focus.tejzzz/" },
-  { label: "YouTube", href: "https://www.youtube.com/@killerbhanutej2768" },
 ];
 
 export const home = {
