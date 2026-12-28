@@ -149,6 +149,9 @@ html.lenis body {
   from {
     clip-path: inset(50% 0 50% 0);
   }
+  to {
+    clip-path: inset(0);
+  }
 }
 @keyframes line-up {
   from {
@@ -192,8 +195,8 @@ html.lenis body {
   animation: name-wipe 0.65s 1.3s cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 .photo-open {
-  clip-path: inset(0);
-  animation: photo-open 1.1s 2.3s cubic-bezier(0.76, 0, 0.24, 1) both;
+  /* "backwards", so no clip is left on the film once it is open: a clipped video is costlier to draw. */
+  animation: photo-open 1.1s 2.3s cubic-bezier(0.76, 0, 0.24, 1) backwards;
 }
 .tile-swing {
   animation: tile-swing 1.2s 2.6s var(--ease-out) both;

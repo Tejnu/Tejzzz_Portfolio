@@ -38,9 +38,9 @@ Image sizes and blur previews are read from the files. A wrong path stops the bu
 When the site opens, every film with a `background` block plays silently behind the name, in the order they appear in `src/content/projects.ts`, then starts again. To add one, make the web versions with [ffmpeg](https://ffmpeg.org), replacing `my-film`:
 
 ```bash
-ffmpeg -i edit.mov -an -vf scale=1600:-2,format=yuv420p -c:v libx264 -crf 28 -maxrate 2800k -bufsize 5600k -preset slow -movflags +faststart public/media/my-film/loop.mp4
-ffmpeg -i edit.mov -an -vf scale=960:-2,format=yuv420p -c:v libx264 -crf 28 -maxrate 1000k -bufsize 2000k -preset slow -movflags +faststart public/media/my-film/loop-small.mp4
-ffmpeg -i edit.mov -c:v libx264 -crf 21 -maxrate 7M -bufsize 14M -preset slow -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart public/media/my-film/film.mp4
+ffmpeg -i edit.mov -an -vf scale=1600:-2,format=yuv420p -c:v libx264 -crf 25 -maxrate 4500k -bufsize 9M -preset slow -tune fastdecode -movflags +faststart public/media/my-film/loop.mp4
+ffmpeg -i edit.mov -an -vf scale=960:-2,format=yuv420p -c:v libx264 -crf 26 -maxrate 1600k -bufsize 3200k -preset slow -tune fastdecode -movflags +faststart public/media/my-film/loop-small.mp4
+ffmpeg -i edit.mov -c:v libx264 -crf 20 -maxrate 9M -bufsize 18M -preset slow -tune fastdecode -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart public/media/my-film/film.mp4
 ffmpeg -ss 0.1 -i edit.mov -frames:v 1 -q:v 3 public/media/my-film/first-frame.jpg
 ```
 

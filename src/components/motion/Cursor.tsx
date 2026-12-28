@@ -72,7 +72,7 @@ export function Cursor() {
       ref={ref}
       popover="manual"
       aria-hidden
-      className={`pointer-events-none fixed inset-0 z-70 m-0 h-auto w-auto overflow-hidden border-0 bg-transparent p-0 ${!pill && mode === "link" ? "mix-blend-difference" : ""}`}
+      className={`pointer-events-none fixed top-0 left-0 z-70 m-0 size-0 overflow-visible border-0 bg-transparent p-0 ${!pill && mode === "link" ? "mix-blend-difference" : ""}`}
     >
       <motion.div className="absolute top-0 left-0" style={{ x, y }}>
         <motion.span
