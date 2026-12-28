@@ -14,11 +14,21 @@ interface Film {
 }
 
 /** Turns whatever it wraps into a button that opens the film full screen. Nothing loads from YouTube or Vimeo before that. */
-export function PlayFilm({ film, children, className = "" }: { film: Film; children: React.ReactNode; className?: string }) {
+export function PlayFilm({
+  film,
+  children,
+  className = "",
+  label = "Play film",
+}: {
+  film: Film;
+  children: React.ReactNode;
+  className?: string;
+  label?: string;
+}) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" data-cursor="Play" aria-label={`Play film: ${film.title}`} onClick={() => setOpen(true)} className={`group block w-full text-left ${className}`}>
+      <button type="button" data-cursor="Play" aria-label={`${label}: ${film.title}`} onClick={() => setOpen(true)} className={`group block w-full text-left ${className}`}>
         {children}
       </button>
       <AnimatePresence>{open && <Screen film={film} onClose={() => setOpen(false)} />}</AnimatePresence>

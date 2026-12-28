@@ -124,6 +124,28 @@ export const projects: ProjectInput[] = [
   },
   {
     type: "film",
+    slug: "imbox-protection",
+    title: "IMBOX Protection",
+    category: "Brand Video",
+    year: "2026",
+    client: "IMBOX Protection",
+    duration: "0:25",
+    description: "Product film for IMBOX Protection, showing its shoe treatment on a pair of Skechers GO WALK.",
+    credits: [{ role: "Edit", name: "Tejzzz®" }],
+    video: "/media/imbox-protection/film.mp4",
+    featured: true,
+    cover: {
+      src: "/media/imbox-protection/01.jpg",
+      alt: "Knitted slip-on shoe standing on a rock beneath the IMBOX Protection logo",
+    },
+    gallery: [
+      { src: "/media/imbox-protection/02.jpg", alt: "Brown liquid beading and running off the toe of a pale knitted shoe" },
+      { src: "/media/imbox-protection/03.jpg", alt: "Jet of dark liquid splashing against a knitted shoe" },
+      { src: "/media/imbox-protection/04.jpg", alt: "Water washing mud from the toe of a knitted shoe" },
+    ],
+  },
+  {
+    type: "film",
     slug: "harrdy-sandhu-film",
     title: "Harrdy",
     category: "Artist Performance",
@@ -152,7 +174,6 @@ export const projects: ProjectInput[] = [
 export const filmPlaceholders: FilmPlaceholder[] = [
   { category: "Event Aftermovie", description: "Slot for an event aftermovie." },
   { category: "Travel Film", description: "Slot for a cinematic travel film." },
-  { category: "Brand Video", description: "Slot for a brand video." },
   { category: "Short-form", description: "Slot for a reel or short." },
   { category: "Creative Project", description: "Slot for a personal or experimental piece." },
 ];
