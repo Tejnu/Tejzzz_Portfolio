@@ -103,6 +103,12 @@
   }
 }
 
+/* Set by Cursor.tsx once the mouse has moved, so the pointer never disappears without its replacement. */
+.dot-cursor,
+.dot-cursor :not(iframe, textarea, input:not([type="range"], [type="radio"])) {
+  cursor: none !important;
+}
+
 html.lenis,
 html.lenis body {
   height: auto;
