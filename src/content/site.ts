@@ -136,6 +136,18 @@ export const faq = [
   { q: "What’s your process like?", a: "Each project begins with a call, followed by planning, the shoot or edit, and a review with you." },
 ];
 
+/** Photos in the 3D spiral on the homepage, top to bottom. Landscape photos work best. */
+export const spiral = [
+  { src: "/media/singles/boat-orange.jpg", alt: "Boatman sitting on an orange wooden boat on a calm green river" },
+  { src: "/media/singles/shawl.jpg", alt: "Elderly man in a green shawl standing in open country, hands clasped" },
+  { src: "/media/singles/cyclist.jpg", alt: "Man in a blue shirt cycling past roadside shops" },
+  { src: "/media/singles/courtyard.jpg", alt: "Elderly woman with an orange scarf talking to a girl outside a house" },
+  { src: "/media/singles/canyon.jpg", alt: "Person in a white hoodie looking out over a golden canyon" },
+  { src: "/media/singles/red-top.jpg", alt: "Performer in a red top singing under teal stage light" },
+  { src: "/media/byob-live/05.jpg", alt: "Two singers with arms outstretched beneath a tall building, one with an acoustic guitar" },
+  { src: "/media/bismil/02.jpg", alt: "Bismil on stage as confetti falls and a flag waves over the crowd" },
+];
+
 /** Photos in the moving strip above the footer. */
 export const closingStrip = [
   { src: "/media/fashion/monochrome.jpg", alt: "" },

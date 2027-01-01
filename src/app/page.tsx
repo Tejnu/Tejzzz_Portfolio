@@ -12,10 +12,10 @@ import { PullBack } from "@/components/sections/PullBack";
 import { ProjectCard } from "@/components/sections/ProjectCard";
 import { Services } from "@/components/sections/Services";
 import { PillLink, SectionLabel, Ticker } from "@/components/ui";
-import { home, site } from "@/content/site";
+import { home, site, spiral } from "@/content/site";
 import type { Project } from "@/content/types";
-import { resolvePhoto } from "@/lib/media";
-import { getGallery, getProjects } from "@/lib/projects";
+import { resolvePhoto, resolvePhotos } from "@/lib/media";
+import { getProjects } from "@/lib/projects";
 import { tileSpans } from "@/lib/tiles";
 
 /** Written out in full so Tailwind can find the class names. */
@@ -27,16 +27,15 @@ const tileWidth: Record<number, string> = {
 };
 
 export default async function Home() {
-  const [projects, gallery, intro, footageStill] = await Promise.all([
+  const [projects, column, intro, footageStill] = await Promise.all([
     getProjects(),
-    getGallery(),
+    resolvePhotos(spiral),
     resolvePhoto(home.introPhoto),
     resolvePhoto(home.cameraStill),
   ]);
   const works = projects.filter((p) => p.featured && p.type === "photo");
   const spans = tileSpans(works.length);
   const films = projects.filter((p) => p.featured && p.type === "film" && p.video);
-  const wide = gallery.filter((p) => !p.project && p.width > p.height).slice(0, 8);
 
   return (
     <>
@@ -88,7 +87,7 @@ export default async function Home() {
 
       <section className="pt-28 md:pt-40">
         <SectionLabel n={4} label="Photographs" kana="フォト" right="Travel, street, live" />
-        <Helix photos={wide} />
+        <Helix photos={column} />
         <div className="flex justify-center pt-12 md:pt-4">
           <PillLink href="/gallery">Open gallery</PillLink>
         </div>
