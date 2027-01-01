@@ -27,7 +27,7 @@ export async function Footer() {
       <Marquee time={50} className="mt-10 md:mt-16">
         {strip.map((photo, i) => (
           <div key={photo.src} className={`relative mr-3 shrink-0 self-start overflow-hidden rounded-frame ${shapes[i % shapes.length]}`}>
-            <Picture photo={photo} fill sizes="200px" className="object-cover" decorative />
+            <Picture photo={photo} fill sizes="200px" frame={0.66} className="object-cover" decorative />
           </div>
         ))}
       </Marquee>

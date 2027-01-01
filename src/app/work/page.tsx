@@ -32,6 +32,7 @@ export default async function WorkPage() {
               n={i + 1}
               sizes="(max-width: 768px) 100vw, 50vw"
               aspect="aspect-[1/1]"
+              frame={1}
             />
           </Reveal>
         ))}

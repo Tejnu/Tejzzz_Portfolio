@@ -33,7 +33,7 @@ export function Helix({ photos }: { photos: Photo[] }) {
               const [w, h] = frames[i % frames.length];
               return (
                 <div key={photo.src} className="helix-frame" style={{ "--i": i, "--w": w, "--h": h } as React.CSSProperties}>
-                  <Picture photo={photo} fill sizes="(max-width: 768px) 90vw, 640px" className="object-cover" />
+                  <Picture photo={photo} fill sizes="(max-width: 768px) 90vw, 640px" frame={1.25} className="object-cover" />
                 </div>
               );
             })}

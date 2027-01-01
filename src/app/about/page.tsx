@@ -26,7 +26,7 @@ export default async function AboutPage() {
         <MarqueeTitle as="h1" text={`About ${site.name} —`} />
       </div>
       <Parallax amount={30} className="overflow-hidden">
-        <Picture photo={photo} preload sizes="100vw" className="-my-8 h-[62svh] w-full object-cover object-[45%_15%] md:h-[92svh]" />
+        <Picture photo={photo} preload sizes="(max-width: 768px) 100vw, 100vw" frame={[0.7, 1.6]} className="-my-8 h-[62svh] w-full object-cover object-[45%_15%] md:h-[92svh]" />
       </Parallax>
       <section className="gutter grid gap-10 pt-12 md:grid-cols-12 md:gap-5 md:pt-20">
         <p className="type-heading md:col-span-5">{about.lead}</p>

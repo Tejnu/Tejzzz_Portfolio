@@ -31,7 +31,7 @@ export default async function ContactPage() {
       <section className="relative">
         <div className="gutter relative z-10 grid gap-8 pt-6 md:grid-cols-12">
           <div className="relative aspect-[3/2] overflow-hidden rounded-frame md:col-span-4 md:aspect-auto md:min-h-88">
-            <Picture photo={photo} fill preload sizes="(max-width: 768px) 100vw, 34vw" className="object-cover object-[78%_50%]" />
+            <Picture photo={photo} fill preload sizes="(max-width: 768px) 100vw, 34vw" frame={[3 / 2, 1]} className="object-cover object-[78%_50%]" />
           </div>
           <ul className="type-title md:col-span-5 md:col-start-8 md:pt-4">
             {rows.map((r) => (
@@ -74,7 +74,7 @@ export default async function ContactPage() {
         <div className="gutter grid gap-12 pt-14 md:grid-cols-[45%_1fr] md:pt-24">
           <Reveal>
             <div className="relative h-52 w-34 overflow-hidden rounded-frame">
-              <Picture photo={small} fill sizes="140px" className="object-cover" />
+              <Picture photo={small} fill sizes="140px" frame={0.65} className="object-cover" />
             </div>
             <h2 className="type-heading -mt-7 relative max-w-[11.5em]">Clarifying Deliverables Before They Begin with Real Process and Honest アンサー.</h2>
           </Reveal>

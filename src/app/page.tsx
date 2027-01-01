@@ -78,6 +78,7 @@ export default async function Home() {
                 project={p}
                 n={i + 1}
                 aspect="aspect-[4/5] md:aspect-auto md:h-[40vw]"
+                frame={[4 / 5, ((spans[i] / 12) * 100) / 40]}
                 sizes={`(max-width: 768px) 100vw, ${Math.round((spans[i] / 12) * 100)}vw`}
               />
             </Reveal>

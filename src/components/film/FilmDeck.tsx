@@ -79,7 +79,7 @@ export function FilmDeck({ films, slots }: { films: Project[]; slots: FilmPlaceh
                 "film" in s ? <FrontFilm film={s.film} /> : <Slot />
               ) : (
                 <button type="button" tabIndex={-1} aria-label={`Show ${name}`} onClick={() => setAt(i)} className="block size-full">
-                  {"film" in s ? <Picture photo={s.film.cover} fill sizes="60vw" decorative className="object-cover" /> : <Slot />}
+                  {"film" in s ? <Picture photo={s.film.cover} fill sizes="(max-width: 768px) 84vw, 62vw" frame={[4 / 3, 16 / 9]} decorative className="object-cover" /> : <Slot />}
                 </button>
               )}
             </div>
@@ -139,7 +139,7 @@ function FrontFilm({ film }: { film: Project }) {
     >
       <PlayFilm film={{ title: film.title, meta, video: film.video!, poster: film.cover.src }} className="h-full">
         <span className="absolute inset-0 overflow-hidden rounded-frame">
-          <Picture photo={film.cover} fill sizes="(max-width: 768px) 84vw, 62vw" preload decorative className="object-cover" />
+          <Picture photo={film.cover} fill sizes="(max-width: 768px) 84vw, 62vw" frame={[4 / 3, 16 / 9]} preload decorative className="object-cover" />
           {source?.kind === "file" && (
             <video
               ref={preview}
