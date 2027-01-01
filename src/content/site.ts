@@ -1,3 +1,5 @@
+import type { StatementInput } from "./types";
+
 /** All site copy that isn't a project: brand, contact details, services, about, pricing, FAQ. */
 
 export const site = {
@@ -32,10 +34,13 @@ export const socials = [
 export const home = {
   headline: ["Frames, Motion,", "and Stories That", "Connect and Leave a", "Bold イメージ."],
   intro: "3+ years™ of discipline behind every frame, pressure behind every pixel.",
-  introPhotos: [
-    { src: "/media/profile/jacket.jpg", alt: "Man in sunglasses and a green varsity jacket with headphones around his neck" },
-    { src: "/media/profile/viewpoint.jpg", alt: "Man leaning on a railing in silhouette, looking over misty hills" },
-  ],
+  /** The homepage intro opens inside this photo's camera screen and pulls back to the whole frame. */
+  introPhoto: { src: "/media/profile/filming.jpg", alt: "Tejzzz in profile with curly hair and round glasses, filming a concert crowd on a gimbal-mounted camera" },
+  /** Where the camera's screen is in introPhoto, as fractions of its size. Measure again if the photo changes. */
+  cameraScreen: { x: 0.625, y: 0.1785, width: 0.0485, height: 0.0495, lean: -4.6 },
+  /** Plays on the camera's screen. */
+  cameraFootage: "/media/profile/viewfinder.mp4",
+  cameraStill: { src: "/media/profile/viewfinder.jpg", alt: "" },
   worksIntro: "From frame to final cut, every project is crafted to transform moments into visually sharp, intentional stories.",
 };
 
@@ -49,13 +54,20 @@ export const services = [
 ];
 
 export const about = {
-  statement: "Thoughtful photography, videography, and editing built with structure, flow, and visual purpose.",
+  /** Words, with photos or silent clips set into the sentence. */
+  statement: [
+    { text: "Thoughtful" },
+    { photo: { src: "/media/fashion/collar.jpg", alt: "" } },
+    { text: "photography, videography," },
+    { video: "/media/motorfest/loop-small.mp4" },
+    { text: "and editing built with" },
+    { photo: { src: "/media/byob-live/01.jpg", alt: "" } },
+    { text: "structure, flow, and visual" },
+    { photo: { src: "/media/simar-kaur/06.jpg", alt: "" } },
+    { text: "purpose." },
+  ] as StatementInput[],
   lead: "Tejzzz® is a photographer, videographer and video editor from India, working between Hyderabad and Delhi.",
-  photo: home.introPhotos[0],
-  photos: [
-    { src: "/media/singles/goose-grass.jpg", alt: "Goose with its beak in the grass at dusk" },
-    { src: "/media/singles/goose-water.jpg", alt: "Goose standing in shallow water with red reflections behind" },
-  ],
+  photo: home.introPhoto,
   sections: [
     {
       title: "Photography",
@@ -72,15 +84,17 @@ export const about = {
   ],
 };
 
-export const experience = [
-  { name: "ISAC", period: "2025 - present", role: "Joint Secretary", place: "INDIA" },
+/** Newest first. `now` marks the current role. */
+export const experience: { role: string; name: string; period: string; now?: boolean }[] = [
+  { role: "Mentor", name: "Media Club", period: "2026 - 2027", now: true },
+  { role: "Joint Secretary", name: "Media Club", period: "2025 - 2026" },
 ];
 
 /** Organisations you have worked with. `slug` links to the project. */
 export const collaborations = [
   { name: "ISAC", work: "Campus Beats, Simar Kaur, BYOB.live, Nanditha Tiwari", slug: "campus-beats" },
   { name: "Uphoria 2K26", work: "Harrdy Sandhu, Bismil", slug: "bismil" },
-  { name: "PANACHE", work: "Fashion", slug: "fashion" },
+  { name: "PANACHE", work: "Fashion Photography", slug: "fashion" },
   { name: "IMBOX Protection", work: "Product film", slug: "imbox-protection" },
 ];
 

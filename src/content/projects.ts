@@ -41,7 +41,7 @@ export const projects: ProjectInput[] = [
   {
     type: "photo",
     slug: "fashion",
-    title: "Fashion",
+    title: "Fashion Photography",
     category: "Fashion",
     client: "PANACHE",
     location: "Bennett University, Greater Noida",
@@ -71,7 +71,7 @@ export const projects: ProjectInput[] = [
     location: "Bennett University, Greater Noida",
     duration: "4 hours",
     description: "Harrdy Sandhu live at Uphoria, Bennett University. A black and white series.",
-    video: "https://www.youtube.com/watch?v=36ijFVzEG-4",
+    video: "/media/harrdy-sandhu/film.mp4",
     featured: true,
     cover: {
       src: "/media/harrdy-sandhu/01.jpg",
@@ -212,7 +212,10 @@ export const projects: ProjectInput[] = [
     year: "2026",
     duration: "0:15",
     description: "A 15-second edit of Motorfest: cars, superbikes and stunts in a neon-lit basement.",
-    credits: [{ role: "Edit", name: "Tejzzz®" }],
+    credits: [
+      { role: "Filmed by", name: "Ayush Dixit" },
+      { role: "Edit", name: "Tejzzz®" },
+    ],
     video: "/media/motorfest/film.mp4",
     background: {
       loop: "/media/motorfest/loop.mp4",
@@ -236,9 +239,14 @@ export const projects: ProjectInput[] = [
     year: "2026",
     client: "Uphoria 2K26",
     location: "Bennett University, Greater Noida",
-    duration: "0:37",
-    description: "A 37-second performance cut of Harrdy Sandhu live at Uphoria.",
-    video: "https://www.youtube.com/watch?v=36ijFVzEG-4",
+    duration: "0:27",
+    description: "A 27-second performance cut of Harrdy Sandhu live at Uphoria.",
+    video: "/media/harrdy-sandhu/film.mp4",
+    background: {
+      loop: "/media/harrdy-sandhu/loop.mp4",
+      loopSmall: "/media/harrdy-sandhu/loop-small.mp4",
+      firstFrame: { src: "/media/harrdy-sandhu/first-frame.jpg", alt: "" },
+    },
     featured: true,
     cover: {
       src: "/media/harrdy-sandhu/05.jpg",

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { Picture } from "@/components/media/Picture";
 import { MarqueeTitle } from "@/components/motion/Marquee";
+import { Parallax } from "@/components/motion/Parallax";
 import { Reveal } from "@/components/motion/Reveal";
 import { ContactCta } from "@/components/sections/ContactCta";
 import { Experience } from "@/components/sections/Experience";
@@ -24,12 +25,12 @@ export default async function AboutPage() {
       <div className="border-b border-line py-12 md:py-16">
         <MarqueeTitle as="h1" text={`About ${site.name} —`} />
       </div>
-      <section className="gutter grid gap-10 pt-6 md:grid-cols-12 md:gap-5">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-frame md:col-span-5">
-          <Picture photo={photo} fill preload sizes="(max-width: 768px) 100vw, 42vw" className="object-cover" />
-        </div>
-        <div className="flex flex-col justify-between gap-14 md:col-span-6 md:col-start-7">
-          <p className="type-heading">{about.lead}</p>
+      <Parallax amount={30} className="overflow-hidden">
+        <Picture photo={photo} preload sizes="100vw" className="-my-8 h-[62svh] w-full object-cover object-[45%_15%] md:h-[92svh]" />
+      </Parallax>
+      <section className="gutter grid gap-10 pt-12 md:grid-cols-12 md:gap-5 md:pt-20">
+        <p className="type-heading md:col-span-5">{about.lead}</p>
+        <div className="md:col-span-6 md:col-start-7">
           <div>
             {about.sections.map((s) => (
               <Reveal key={s.title} className="grid gap-3 border-t border-line py-7 md:grid-cols-[34%_1fr]">

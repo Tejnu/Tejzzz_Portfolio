@@ -1,7 +1,6 @@
 import { FilmPoster } from "@/components/film/FilmPoster";
 import { Picture } from "@/components/media/Picture";
 import { MarqueeTitle } from "@/components/motion/Marquee";
-import { Parallax } from "@/components/motion/Parallax";
 import { LetterTitle, Reveal } from "@/components/motion/Reveal";
 import { HeroTilt } from "@/components/motion/Tilt";
 import { ContactCta } from "@/components/sections/ContactCta";
@@ -9,12 +8,13 @@ import { Experience } from "@/components/sections/Experience";
 import { Helix } from "@/components/sections/Helix";
 import { HeroReel, ReelBackground, ReelButton } from "@/components/sections/HeroReel";
 import { Profile } from "@/components/sections/Profile";
+import { PullBack } from "@/components/sections/PullBack";
 import { ProjectCard } from "@/components/sections/ProjectCard";
 import { Services } from "@/components/sections/Services";
 import { PillLink, SectionLabel, Ticker } from "@/components/ui";
 import { home, site } from "@/content/site";
 import type { Project } from "@/content/types";
-import { resolvePhoto, resolvePhotos } from "@/lib/media";
+import { resolvePhoto } from "@/lib/media";
 import { getGallery, getProjects } from "@/lib/projects";
 import { tileSpans } from "@/lib/tiles";
 
@@ -27,7 +27,12 @@ const tileWidth: Record<number, string> = {
 };
 
 export default async function Home() {
-  const [projects, gallery, intro] = await Promise.all([getProjects(), getGallery(), resolvePhotos(home.introPhotos)]);
+  const [projects, gallery, intro, footageStill] = await Promise.all([
+    getProjects(),
+    getGallery(),
+    resolvePhoto(home.introPhoto),
+    resolvePhoto(home.cameraStill),
+  ]);
   const works = projects.filter((p) => p.featured && p.type === "photo");
   const spans = tileSpans(works.length);
   const films = projects.filter((p) => p.featured && p.type === "film" && p.video);
@@ -37,30 +42,22 @@ export default async function Home() {
     <>
       <Hero reel={projects.filter((p) => p.video && p.background)} />
 
-      <section className="pt-10 md:pt-0">
-        <div className="mt-14 md:mt-24">
-          <SectionLabel n={2} label="Introduction" kana="ビジュアル" right="Visual creator" />
+      <section>
+        <div className="pt-14 md:pt-20">
+          <SectionLabel n={2} label="Introduction" kana="ビジュアル" right="Behind the camera" />
         </div>
-        <div className="relative">
-          <div className="gutter relative z-10 grid gap-10 pt-10 md:grid-cols-[33.5%_1fr] md:gap-9 md:pt-14">
-            <Reveal>
-              <div className="relative aspect-[3/4] overflow-hidden rounded-frame md:aspect-[4/7]">
-                <Picture photo={intro[0]} fill sizes="(max-width: 768px) 100vw, 34vw" className="object-cover" />
-              </div>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <p className="type-heading max-w-[18.5em]">{home.intro}</p>
-              <p className="type-body mt-6 max-w-md text-mute">{site.description}</p>
-              <div className="mt-9">
+        <PullBack photo={intro} screen={home.cameraScreen} video={home.cameraFootage} poster={footageStill}>
+          <div className="grid items-end gap-6 md:grid-cols-[1.9fr_1fr] md:gap-10">
+            <h2 className="text-[clamp(2rem,min(5vw,8.4svh),5.75rem)] leading-none font-medium tracking-[-0.03em]">{home.intro}</h2>
+            <div>
+              <p className="type-body max-w-md text-soft">{site.description}</p>
+              <div className="mt-5 md:mt-7">
                 <PillLink href="/contact">Contact</PillLink>
               </div>
-            </Reveal>
+            </div>
           </div>
-          <Ticker className="mt-14 md:absolute md:inset-x-0 md:top-[46%] md:mt-0" words={["Visual", "Freelancer", "Live Events", "Post-production"]} />
-          <Parallax amount={50} className="gutter relative z-10 mt-14 md:-mt-[24vw] md:pl-[46.6%]">
-            <Picture photo={intro[1]} sizes="(max-width: 768px) 100vw, 42vw" className="h-auto w-full rounded-frame md:w-[80%]" />
-          </Parallax>
-        </div>
+        </PullBack>
+        <Ticker words={["Visual", "Freelancer", "Live Events", "Post-production"]} />
       </section>
 
       <section className="pt-28 md:pt-40">
@@ -138,7 +135,7 @@ export default async function Home() {
 }
 
 async function Hero({ reel }: { reel: Project[] }) {
-  const still = await resolvePhoto(reel[0]?.background?.firstFrame ?? home.introPhotos[0]);
+  const still = await resolvePhoto(reel[0]?.background?.firstFrame ?? home.introPhoto);
   const films = reel.map((p) => ({
     title: p.title,
     duration: p.duration,

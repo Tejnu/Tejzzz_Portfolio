@@ -15,11 +15,23 @@ export function Experience({ n }: { n: number }) {
       <div className="gutter mt-14 md:mt-20">
         <ul>
           {experience.map((e) => (
-            <li key={e.name + e.role} className="type-body grid grid-cols-2 gap-y-5 border-t border-line py-5 md:grid-cols-4">
-              <span>{e.name}</span>
-              <span className="text-right md:text-left">{e.period}</span>
-              <span>{e.role}</span>
-              <span className="text-right">{e.place}</span>
+            <li key={e.role} className="border-t border-line last:border-b">
+              <Reveal className="group grid items-baseline gap-x-5 gap-y-2 py-7 md:grid-cols-[1fr_2.2fr_auto] md:py-10">
+                <p className="type-title order-2 text-mute md:order-none">{e.name}</p>
+                <p className="text-[clamp(2.5rem,7.4vw,9rem)] leading-[0.95] font-semibold tracking-[-0.04em] transition-transform duration-700 ease-out group-hover:translate-x-4">
+                  {e.role}
+                </p>
+                <p className="type-title order-3 flex items-center gap-3 tabular-nums md:order-none">
+                  {e.now && (
+                    <span className="relative flex size-2.5">
+                      <span className="absolute inset-0 animate-ping rounded-full bg-red" />
+                      <span className="size-2.5 rounded-full bg-red" />
+                      <span className="sr-only">Current role:</span>
+                    </span>
+                  )}
+                  {e.period}
+                </p>
+              </Reveal>
             </li>
           ))}
         </ul>
