@@ -52,7 +52,7 @@ Then copy the `background` block from another film. Films that only exist on You
 | --- | --- |
 | Projects, films, film placeholders | `src/content/projects.ts` |
 | Single gallery photos | `src/content/gallery.ts` |
-| Contact details, services, about, prices, FAQ | `src/content/site.ts` |
+| Contact details, services, about, prices, FAQ, spiral photos | `src/content/site.ts` |
 | Categories | `src/content/types.ts` |
 | Colours, type sizes, name reveal, 3D spiral and film deck | `src/app/globals.css` |
 
