@@ -65,6 +65,9 @@ export type PhotoProject = ProjectBase & { type: "photo"; category: PhotoCategor
 export type FilmProject = ProjectBase & { type: "film"; category: FilmCategory };
 export type ProjectInput = PhotoProject | FilmProject;
 
+/** Part of the personal statement: words, or a photo or silent clip set into the line. */
+export type StatementInput = { text: string } | { photo: PhotoInput } | { video: string };
+
 /** A labelled empty slot on the Films page. It has no page of its own. */
 export interface FilmPlaceholder {
   category: FilmCategory;
