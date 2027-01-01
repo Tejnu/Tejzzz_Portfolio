@@ -35,7 +35,7 @@ export const home = {
   headline: ["Frames, Motion,", "and Stories That", "Connect and Leave a", "Bold イメージ."],
   intro: "3+ years™ of discipline behind every frame, pressure behind every pixel.",
   /** The homepage intro opens inside this photo's camera screen and pulls back to the whole frame. */
-  introPhoto: { src: "/media/profile/filming.jpg", alt: "Tejzzz in profile with curly hair and round glasses, filming a concert crowd on a gimbal-mounted camera" },
+  introPhoto: { src: "/media/profile/filming-clean.jpg", alt: "Tejzzz in profile with curly hair and round glasses, filming a concert crowd on a gimbal-mounted camera" },
   /** Where the camera's screen is in introPhoto, as fractions of its size. Measure again if the photo changes. */
   cameraScreen: { x: 0.625, y: 0.1785, width: 0.0485, height: 0.0495, lean: -4.6 },
   /** Plays on the camera's screen. */

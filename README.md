@@ -31,7 +31,7 @@ Open http://localhost:3000. `npm run build` makes the production version.
 }
 ```
 
-Image sizes and blur previews are read from the files. A wrong path stops the build and names the file.
+When you replace a photo, give the new file a new name, or visitors may keep seeing the old one for a while. Image sizes and blur previews are read from the files. A wrong path stops the build and names the file.
 
 ## The opening reel
 
