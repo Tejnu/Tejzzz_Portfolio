@@ -23,7 +23,7 @@ function Floating({ photo, i, x, y }: { photo: Photo; i: number; x: MotionValue<
   return (
     <motion.div style={{ x: tx, y: ty, z: depth[i] * 2 }} className={`absolute max-md:min-w-22 ${spots[i]}`}>
       <div className="rise relative size-full overflow-hidden rounded-frame" style={{ animationDelay: `${0.15 + i * 0.07}s` }}>
-        <Picture photo={photo} fill sizes="(max-width: 768px) 25vw, 15vw" className="object-cover" decorative preload={i < 2} />
+        <Picture photo={photo} fill sizes="(max-width: 768px) 25vw, 15vw" frame={0.75} className="object-cover" decorative preload={i < 2} />
       </div>
     </motion.div>
   );

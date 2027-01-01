@@ -63,7 +63,7 @@ export default async function ProjectPage({ params }: Props) {
           <FilmPoster project={project} preload aspect="aspect-[4/3] md:aspect-video" />
         ) : (
           <div className={`relative overflow-hidden rounded-frame ${cover.height > cover.width ? "aspect-[4/5] md:aspect-[16/11]" : "aspect-[3/2]"}`}>
-            <Picture photo={cover} fill sizes="100vw" preload className="object-cover object-[50%_35%]" />
+            <Picture photo={cover} fill sizes="(max-width: 768px) 100vw, 100vw" frame={cover.height > cover.width ? [4 / 5, 16 / 11] : 3 / 2} preload className="object-cover object-[50%_35%]" />
           </div>
         )}
       </div>
@@ -123,7 +123,8 @@ function Neighbour({ project, label, right }: { project: Project; label: string;
       <Picture
         photo={project.cover}
         fill
-        sizes="50vw"
+        sizes="(max-width: 768px) 50vw, 50vw"
+        frame={[1, 1.9]}
         decorative
         className="-z-10 object-cover opacity-30 transition-[opacity,scale] duration-700 ease-out group-hover:scale-105 group-hover:opacity-75 group-focus-visible:opacity-75"
       />
